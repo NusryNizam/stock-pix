@@ -7,7 +7,7 @@ const searchParams = new URLSearchParams(window.location.search);
 document.body.dataset.theme = searchParams.get("theme") ?? "light";
 
 const submitButton = document.getElementById(
-  "search-button"
+  "search-button",
 ) as HTMLInputElement;
 const searchInput = document.getElementById("search-input") as HTMLInputElement;
 
@@ -23,11 +23,11 @@ submitButton.addEventListener("click", (e) => {
 
 // Listen plugin.ts messages
 window.addEventListener("message", (event) => {
-  if (event.data.source === "penpot") {
+  if (event.data?.source === "penpot" && event.data?.type === "themechange") {
     document.body.dataset.theme = event.data.theme;
   }
 
-  if (event.data.type === "success-image") {
+  if (event.data?.type === "success-image") {
     axiosInstance
       .get(event.data.data, { baseURL: "" })
       .then((e) => {
@@ -48,7 +48,7 @@ async function getData(query: string) {
       "/search/photos",
       {
         params: { query, per_page: 20 },
-      }
+      },
     );
 
     renderPhotos(response.data.results, response.data.results.length === 0);
@@ -82,18 +82,19 @@ function renderPhotos(photos: Photo[], isEmpty = false): void {
     imagePreview.setAttribute("data-url", photo.urls.thumb);
     imagePreview.setAttribute(
       "data-photographer",
-      `${photo.user.first_name} ${photo.user.last_name}`
+      `${photo.user.first_name} ${photo.user.last_name}`,
     );
     imagePreview.setAttribute("data-photographer-link", photo.user.links.html);
     imagePreview.setAttribute(
       "data-photographer-source",
-      photo.user.links.html + "?utm_source=stock-pix-penpot&utm_medium=referral"
+      photo.user.links.html +
+        "?utm_source=stock-pix-penpot&utm_medium=referral",
     );
     imagePreview.setAttribute("data-original-source", photo.links.html);
     imagePreview.setAttribute("data-full-url", photo.urls.regular);
     imagePreview.setAttribute(
       "download-endpoint",
-      photo.links.download_location
+      photo.links.download_location,
     );
 
     resultsContainer.appendChild(imagePreview);
