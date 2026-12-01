@@ -17,7 +17,7 @@
   "dependencies": {
     "@penpot/plugin-styles": "^1.6.0",
     "@penpot/plugin-types": "^1.6.0",
-    "axios": "^1.17.0",
+    "axios": "^1.21.1",
     "lit": "^3.3.3"
   },
   "devDependencies": {
