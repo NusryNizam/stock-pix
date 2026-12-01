@@ -5,6 +5,14 @@ penpot.ui.open(
 );
 
 penpot.ui.onMessage<{ type: string; data: any }>((message) => {
+  if (message.type === "theme-request") {
+    penpot.ui.sendMessage({
+      source: "penpot",
+      type: "themechange",
+      theme: penpot.theme,
+    });
+  }
+
   if (message.type === "add-image") {
     penpot
       .uploadMediaUrl("unsplash-image", message.data.url)

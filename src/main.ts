@@ -4,7 +4,10 @@ import { Photo, UnsplashResponse } from "./types";
 
 // get the current theme from the URL
 const searchParams = new URLSearchParams(window.location.search);
-document.body.dataset.theme = searchParams.get("theme") ?? "light";
+const initialTheme = searchParams.get("theme");
+if (initialTheme === "dark" || initialTheme === "light") {
+  document.body.dataset.theme = initialTheme;
+}
 
 const submitButton = document.getElementById(
   "search-button",
@@ -38,6 +41,8 @@ window.addEventListener("message", (event) => {
       });
   }
 });
+
+window.parent.postMessage({ type: "theme-request" }, "*");
 
 async function getData(query: string) {
   const loaderContainer = document.getElementById("loader-container");
